@@ -31,6 +31,8 @@
                 android:layout_height="?attr/actionBarSize"
                 android:minHeight="?attr/actionBarSize"
                 app:menu="@menu/all_in_one_title_bar"
+                app:subtitleTextAppearance="?attr/textAppearanceBodySmall"
+                app:titleTextAppearance="?attr/textAppearanceTitleMedium"
                 app:navigationIcon="@drawable/ic_menu_navigator" />
         </com.google.android.material.appbar.AppBarLayout>
 
