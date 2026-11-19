@@ -1557,6 +1557,9 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
         mSelectionMode = SELECTION_SELECTED;
         mScrolling = false;
         boolean redraw;
+        int hourBefore;
+        boolean allDayBefore;
+        Event eventBefore;
         int selectionDay = mSelectionDay;
 
         switch (keyCode) {
@@ -1606,6 +1609,12 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
                 break;
 
             case KeyEvent.KEYCODE_DPAD_UP:
+                // A step at the grid's edge, as the scroll wheel's at the first hour or the
+                // all-day row, moves nothing: not taken, so the focus goes on out of the grid,
+                // up to the toolbar, rather than being kept in it for good
+                hourBefore = mSelectionHour;
+                allDayBefore = mSelectionAllday;
+                eventBefore = mSelectedEvent;
                 if (mSelectedEvent != null) {
                     setSelectedEvent(mSelectedEvent.nextUp);
                 }
@@ -1618,10 +1627,18 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
                         mComputeSelectedEvents = true;
                     }
                 }
+                if (mSelectionHour == hourBefore && mSelectionAllday == allDayBefore
+                        && mSelectedEvent == eventBefore) {
+                    return false;
+                }
                 redraw = true;
                 break;
 
             case KeyEvent.KEYCODE_DPAD_DOWN:
+                // At the last hour, down onto the new event button
+                hourBefore = mSelectionHour;
+                allDayBefore = mSelectionAllday;
+                eventBefore = mSelectedEvent;
                 if (mSelectedEvent != null) {
                     setSelectedEvent(mSelectedEvent.nextDown);
                 }
@@ -1635,6 +1652,10 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
                         mSelectedEvents.clear();
                         mComputeSelectedEvents = true;
                     }
+                }
+                if (mSelectionHour == hourBefore && mSelectionAllday == allDayBefore
+                        && mSelectedEvent == eventBefore) {
+                    return false;
                 }
                 redraw = true;
                 break;
